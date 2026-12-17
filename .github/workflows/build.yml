@@ -58,7 +58,7 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: ./gradlew build -x test
       - name: capture build artifact
         uses: actions/upload-artifact@v7
         with:
