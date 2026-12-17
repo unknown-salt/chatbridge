@@ -2,8 +2,11 @@ name: build
 
 on:
   pull_request:
-  push:
+    paths-ignore:
+      - "**/*.md"
   workflow_dispatch:
+    paths-ignore:
+      - "**/*.md"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
