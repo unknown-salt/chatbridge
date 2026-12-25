@@ -13,7 +13,6 @@ class OtherChatsCategory {
         val guild = entryBuilder.startSubCategory(translatable("entry.chatbridge.guildChat")).setExpanded(false)
         val officer = entryBuilder.startSubCategory(translatable("entry.chatbridge.officerChat")).setExpanded(false)
         val party = entryBuilder.startSubCategory(translatable("entry.chatbridge.partyChat")).setExpanded(false)
-        val privateChat = entryBuilder.startSubCategory(translatable("entry.chatbridge.privateChat")).setExpanded(false)
 
         guild.add(entryBuilder.trimmedTextEntry("entry.chatbridge.prefix", config.guildChat.prefix, "Guild >") { config.guildChat.prefix = it })
         guild.add(entryBuilder.colorEntry("entry.chatbridge.prefixColor", config.guildChat.prefixColor, 0x00AA00) { config.guildChat.prefixColor = it })
@@ -38,16 +37,8 @@ class OtherChatsCategory {
         party.add(entryBuilder.optionalUsernameColorEntry(config.partyChat.usernameColor) { config.partyChat.usernameColor = it })
         party.add(entryBuilder.booleanEntry("entry.chatbridge.hidePlayerRank", config.partyChat.hidePlayerRank) { config.partyChat.hidePlayerRank = it })
 
-        privateChat.add(entryBuilder.trimmedTextEntry("entry.chatbridge.receivePrefix", config.privateChat.receivePrefix, "From >") { config.privateChat.receivePrefix = it })
-        privateChat.add(entryBuilder.trimmedTextEntry("entry.chatbridge.sendPrefix", config.privateChat.sendPrefix, "To >") { config.privateChat.sendPrefix = it })
-        privateChat.add(entryBuilder.colorEntry("entry.chatbridge.prefixColor", config.privateChat.prefixColor, 0xFF55FF) { config.privateChat.prefixColor = it })
-        privateChat.add(entryBuilder.colorEntry("entry.chatbridge.messageColor", config.privateChat.messageColor, 0xAAAAAA) { config.privateChat.messageColor = it })
-        privateChat.add(entryBuilder.optionalUsernameColorEntry(config.privateChat.usernameColor) { config.privateChat.usernameColor = it })
-        privateChat.add(entryBuilder.booleanEntry("entry.chatbridge.hidePlayerRank", config.privateChat.hidePlayerRank) { config.privateChat.hidePlayerRank = it })
-
         category.addEntry(guild.build())
         category.addEntry(officer.build())
         category.addEntry(party.build())
-        category.addEntry(privateChat.build())
     }
 }
