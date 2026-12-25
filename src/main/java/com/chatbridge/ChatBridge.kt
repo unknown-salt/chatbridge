@@ -31,15 +31,11 @@ object ChatBridge : ModInitializer {
             val unformatted = formattingCodePattern.matcher(message.string).replaceAll("")
             val channelToken = unformatted.substringBefore(' ')
 
+            // DM formatting is off for now because it relies on Hypixel's component layout.
             val channel = when (channelToken) {
                 "Guild" -> ChatChannel.GUILD
                 "Officer" -> ChatChannel.OFFICER
                 "Party" -> ChatChannel.PARTY
-                "From", "To" -> {
-                    val color = findColor(message, channelToken)
-                    if (color == 0xFF55FF) ChatChannel.PRIVATE
-                    else ChatChannel.UNKNOWN
-                }
                 "G" -> ChatChannel.GUILD
                 else -> ChatChannel.UNKNOWN
             }
